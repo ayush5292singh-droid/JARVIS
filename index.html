@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>JARVIS</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:#020608;
+    color:white;
+}
+
+body{
+    background:
+        radial-gradient(circle at 50% 35%,rgba(0,220,255,.12),transparent 28%),
+        radial-gradient(circle at 20% 80%,rgba(0,120,255,.08),transparent 30%),
+        #020608;
+}
+
+/* Background grid */
+
+.grid{
+    position:fixed;
+    inset:0;
+    opacity:.12;
+    pointer-events:none;
+
+    background-image:
+        linear-gradient(rgba(0,220,255,.18) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,220,255,.18) 1px,transparent 1px);
+
+    background-size:45px 45px;
+
+    mask-image:linear-gradient(to bottom,transparent,black 20%,black 80%,transparent);
+}
+
+/* Main */
+
+.app{
+    position:relative;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+}
+
+/* Top bar */
+
+.topbar{
+    height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    border-bottom:1px solid rgba(0,220,255,.12);
+    backdrop-filter:blur(15px);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-icon{
+    width:42px;
+    height:42px;
+    border:1px solid #00d9ff;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    box-shadow:0 0 20px rgba(0,217,255,.25);
+}
+
+.logo-icon span{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#00eaff;
+    box-shadow:0 0 15px #00eaff;
+}
+
+.logo-text{
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:4px;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:#8da4ad;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.status-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#00ff9d;
+    box-shadow:0 0 12px #00ff9d;
+}
+
+/* Main center */
+
+.center{
+    flex:1;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+/* JARVIS Core */
+
+.core{
+    position:relative;
+    width:270px;
+    height:270px;
+    display:grid;
+    place-items:center;
+    margin-bottom:22px;
+}
+
+.ring{
+    position:absolute;
+    border:1px solid rgba(0,220,255,.45);
+    border-radius:50%;
+}
+
+.ring.one{
+    width:250px;
+    height:250px;
+    animation:spin 14s linear infinite;
+}
+
+.ring.two{
+    width:205px;
+    height:205px;
+    border-style:dashed;
+    animation:spinReverse 9s linear infinite;
+}
+
+.ring.three{
+    width:155px;
+    height:155px;
+    animation:pulse 2.5s ease-in-out infinite;
+}
+
+.core-center{
+    width:105px;
+    height:105px;
+    border-radius:50%;
+    background:
+        radial-gradient(circle,#72f6ff 0%,#00b8dd 15%,#00677e 42%,#03151a 70%);
+    box-shadow:
+        0 0 25px #00d9ff,
+        0 0 70px rgba(0,217,255,.45),
+        inset 0 0 30px rgba(255,255,255,.3);
+
+    animation:corePulse 2s ease-in-out infinite;
+}
+
+.core-line{
+    position:absolute;
+    width:290px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,#00eaff,transparent);
+    opacity:.4;
+}
+
+/* Title */
+
+.title{
+    text-align:center;
+}
+
+.title h1{
+    font-size:42px;
+    letter-spacing:10px;
+    font-weight:300;
+    text-shadow:0 0 20px rgba(0,220,255,.35);
+}
+
+.title p{
+    margin-top:8px;
+    color:#6d858e;
+    font-size:13px;
+    letter-spacing:3px;
+}
+
+/* Chat */
+
+.chat{
+    width:min(760px,92%);
+    max-height:150px;
+    overflow-y:auto;
+    margin:10px auto 15px;
+    padding:5px;
+    scrollbar-width:none;
+}
+
+.chat::-webkit-scrollbar{
+    display:none;
+}
+
+.message{
+    width:max-content;
+    max-width:85%;
+    margin:7px 0;
+    padding:10px 14px;
+    border-radius:13px;
+    font-size:14px;
+    line-height:1.4;
+}
+
+.jarvis-message{
+    margin-right:auto;
+    background:rgba(0,217,255,.07);
+    border:1px solid rgba(0,217,255,.15);
+    color:#b9edf5;
+}
+
+.user-message{
+    margin-left:auto;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.1);
+    color:white;
+}
+
+/* Quick actions */
+
+.actions{
+    display:flex;
+    gap:9px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+}
+
+.action{
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(0,220,255,.15);
+    color:#9cb0b7;
+    padding:8px 13px;
+    border-radius:20px;
+    font-size:12px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.action:hover{
+    border-color:#00d9ff;
+    color:#00eaff;
+    box-shadow:0 0 15px rgba(0,217,255,.12);
+}
+
+/* Bottom */
+
+.bottom{
+    padding:10px 22px 25px;
+}
+
+.command{
+    width:min(850px,100%);
+    margin:auto;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:8px;
+    border-radius:24px;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(0,220,255,.18);
+    box-shadow:0 0 30px rgba(0,0,0,.3);
+}
+
+.command input{
+    flex:1;
+    min-width:0;
+    border:none;
+    outline:none;
+    background:transparent;
+    color:white;
+    padding:11px 12px;
+    font-size:15px;
+}
+
+.command input::placeholder{
+    color:#52666d;
+}
+
+.send{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    border:1px solid #00d9ff;
+    background:#00d9ff;
+    color:#001014;
+    cursor:pointer;
+    font-size:17px;
+    font-weight:bold;
+}
+
+.mic{
+    width:58px;
+    height:58px;
+    margin:-1px auto 0;
+    display:block;
+    border-radius:50%;
+    border:1px solid #00d9ff;
+    background:rgba(0,217,255,.08);
+    color:#00eaff;
+    font-size:22px;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(0,217,255,.15);
+    transition:.25s;
+}
+
+.mic.active{
+    background:#00d9ff;
+    color:#001014;
+    box-shadow:
+        0 0 20px #00d9ff,
+        0 0 50px rgba(0,217,255,.45);
+    transform:scale(1.08);
+}
+
+.hint{
+    text-align:center;
+    color:#45575e;
+    font-size:10px;
+    letter-spacing:1.5px;
+    margin-top:8px;
+}
+
+/* Animations */
+
+@keyframes spin{
+    to{transform:rotate(360deg)}
+}
+
+@keyframes spinReverse{
+    to{transform:rotate(-360deg)}
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(.95);opacity:.5}
+    50%{transform:scale(1.05);opacity:1}
+}
+
+@keyframes corePulse{
+    0%,100%{transform:scale(.95)}
+    50%{transform:scale(1.05)}
+}
+
+/* iPad */
+
+@media(max-width:700px){
+
+    .topbar{
+        padding:0 17px;
+        height:65px;
+    }
+
+    .logo-text{
+        font-size:16px;
+    }
+
+    .core{
+        width:220px;
+        height:220px;
+    }
+
+    .ring.one{
+        width:205px;
+        height:205px;
+    }
+
+    .ring.two{
+        width:165px;
+        height:165px;
+    }
+
+    .ring.three{
+        width:125px;
+        height:125px;
+    }
+
+    .core-center{
+        width:85px;
+        height:85px;
+    }
+
+    .title h1{
+        font-size:31px;
+        letter-spacing:7px;
+    }
+
+    .title p{
+        font-size:10px;
+    }
+
+    .chat{
+        max-height:125px;
+    }
+
+    .bottom{
+        padding:7px 12px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid"></div>
+
+<div class="app">
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <span></span>
+            </div>
+
+            <div class="logo-text">
+                JARVIS
+            </div>
+
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            ONLINE
+        </div>
+
+    </header>
+
+
+    <!-- CENTER -->
+
+    <main class="center">
+
+        <div class="core">
+
+            <div class="ring one"></div>
+            <div class="ring two"></div>
+            <div class="ring three"></div>
+
+            <div class="core-line"></div>
+
+            <div class="core-center"></div>
+
+        </div>
+
+
+        <div class="title">
+
+            <h1>J.A.R.V.I.S.</h1>
+
+            <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+
+        </div>
+
+
+        <!-- CHAT -->
+
+        <div class="chat" id="chat">
+
+            <div class="message jarvis-message">
+                Good day. JARVIS systems are online.
+            </div>
+
+        </div>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="actions">
+
+            <button class="action"
+                    onclick="quickCommand('System status')">
+                System Status
+            </button>
+
+            <button class="action"
+                    onclick="quickCommand('Search the web')">
+                Web Search
+            </button>
+
+            <button class="action"
+                    onclick="quickCommand('Open my shortcuts')">
+                Shortcuts
+            </button>
+
+        </div>
+
+        <!-- MICROPHONE -->
+
+        <button class="mic" id="micButton" onclick="toggleMic()">
+            🎙️
+        </button>
+
+    </main>
+
+
+    <!-- BOTTOM -->
+
+    <footer class="bottom">
+
+        <div class="command">
+
+            <input
+                id="commandInput"
+                type="text"
+                placeholder="Tell JARVIS what to do..."
+                autocomplete="off"
+                onkeydown="handleEnter(event)"
+            >
+
+            <button class="send" onclick="sendCommand()">
+                ↑
+            </button>
+
+        </div>
+
+        <div class="hint">
+            VOICE SYSTEM • AI CORE • IPAD CONTROL
+        </div>
+
+    </footer>
+
+</div>
+
+
+<script>
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("commandInput");
+const micButton = document.getElementById("micButton");
+
+let listening = false;
+
+
+/* Add message */
+
+function addMessage(text, type){
+
+    const message = document.createElement("div");
+
+    message.className =
+        "message " +
+        (type === "user"
+            ? "user-message"
+            : "jarvis-message");
+
+    message.textContent = text;
+
+    chat.appendChild(message);
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+
+/* Send command */
+
+function sendCommand(){
+
+    const text = input.value.trim();
+
+    if(!text) return;
+
+    addMessage(text,"user");
+
+    input.value = "";
+
+    setTimeout(() => {
+
+        let response =
+            "Command received. My AI systems will be connected in the next part.";
+
+        if(text.toLowerCase().includes("status")){
+            response =
+                "All JARVIS interface systems are online.";
+        }
+
+        if(text.toLowerCase().includes("hello")){
+            response =
+                "Hello. How may I assist you?";
+        }
+
+        addMessage(response,"jarvis");
+
+    },500);
+}
+
+
+/* Enter key */
+
+function handleEnter(event){
+
+    if(event.key === "Enter"){
+        sendCommand();
+    }
+
+}
+
+
+/* Quick buttons */
+
+function quickCommand(command){
+
+    input.value = command;
+
+    sendCommand();
+
+}
+
+
+/* Microphone UI */
+
+function toggleMic(){
+
+    listening = !listening;
+
+    micButton.classList.toggle("active",listening);
+
+    if(listening){
+
+        addMessage(
+            "Listening mode activated. Voice recognition will be connected in Part 2.",
+            "jarvis"
+        );
+
+    }else{
+
+        addMessage(
+            "Listening mode stopped.",
+            "jarvis"
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
