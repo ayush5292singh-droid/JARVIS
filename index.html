@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+
 <title>JARVIS</title>
 
 <style>
@@ -24,12 +26,10 @@ html,body{
 
 body{
     background:
-        radial-gradient(circle at 50% 35%,rgba(0,220,255,.12),transparent 28%),
-        radial-gradient(circle at 20% 80%,rgba(0,120,255,.08),transparent 30%),
-        #020608;
+    radial-gradient(circle at 50% 35%,rgba(0,220,255,.12),transparent 28%),
+    radial-gradient(circle at 20% 80%,rgba(0,120,255,.08),transparent 30%),
+    #020608;
 }
-
-/* Background grid */
 
 .grid{
     position:fixed;
@@ -38,15 +38,11 @@ body{
     pointer-events:none;
 
     background-image:
-        linear-gradient(rgba(0,220,255,.18) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(0,220,255,.18) 1px,transparent 1px);
+    linear-gradient(rgba(0,220,255,.18) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,220,255,.18) 1px,transparent 1px);
 
     background-size:45px 45px;
-
-    mask-image:linear-gradient(to bottom,transparent,black 20%,black 80%,transparent);
 }
-
-/* Main */
 
 .app{
     position:relative;
@@ -55,8 +51,6 @@ body{
     display:flex;
     flex-direction:column;
 }
-
-/* Top bar */
 
 .topbar{
     height:76px;
@@ -115,8 +109,6 @@ body{
     box-shadow:0 0 12px #00ff9d;
 }
 
-/* Main center */
-
 .center{
     flex:1;
     min-height:0;
@@ -126,8 +118,6 @@ body{
     justify-content:center;
     padding:15px;
 }
-
-/* JARVIS Core */
 
 .core{
     position:relative;
@@ -167,25 +157,21 @@ body{
     width:105px;
     height:105px;
     border-radius:50%;
+
     background:
-        radial-gradient(circle,#72f6ff 0%,#00b8dd 15%,#00677e 42%,#03151a 70%);
+    radial-gradient(circle,
+    #72f6ff 0%,
+    #00b8dd 15%,
+    #00677e 42%,
+    #03151a 70%);
+
     box-shadow:
-        0 0 25px #00d9ff,
-        0 0 70px rgba(0,217,255,.45),
-        inset 0 0 30px rgba(255,255,255,.3);
+    0 0 25px #00d9ff,
+    0 0 70px rgba(0,217,255,.45),
+    inset 0 0 30px rgba(255,255,255,.3);
 
     animation:corePulse 2s ease-in-out infinite;
 }
-
-.core-line{
-    position:absolute;
-    width:290px;
-    height:1px;
-    background:linear-gradient(90deg,transparent,#00eaff,transparent);
-    opacity:.4;
-}
-
-/* Title */
 
 .title{
     text-align:center;
@@ -204,8 +190,6 @@ body{
     font-size:13px;
     letter-spacing:3px;
 }
-
-/* Chat */
 
 .chat{
     width:min(760px,92%);
@@ -241,10 +225,7 @@ body{
     margin-left:auto;
     background:rgba(255,255,255,.08);
     border:1px solid rgba(255,255,255,.1);
-    color:white;
 }
-
-/* Quick actions */
 
 .actions{
     display:flex;
@@ -261,17 +242,7 @@ body{
     padding:8px 13px;
     border-radius:20px;
     font-size:12px;
-    cursor:pointer;
-    transition:.2s;
 }
-
-.action:hover{
-    border-color:#00d9ff;
-    color:#00eaff;
-    box-shadow:0 0 15px rgba(0,217,255,.12);
-}
-
-/* Bottom */
 
 .bottom{
     padding:10px 22px 25px;
@@ -287,7 +258,6 @@ body{
     border-radius:24px;
     background:rgba(255,255,255,.055);
     border:1px solid rgba(0,220,255,.18);
-    box-shadow:0 0 30px rgba(0,0,0,.3);
 }
 
 .command input{
@@ -312,22 +282,21 @@ body{
     border:1px solid #00d9ff;
     background:#00d9ff;
     color:#001014;
-    cursor:pointer;
     font-size:17px;
-    font-weight:bold;
 }
 
 .mic{
-    width:58px;
-    height:58px;
-    margin:-1px auto 0;
+    width:70px;
+    height:70px;
+    margin:0 auto;
     display:block;
     border-radius:50%;
     border:1px solid #00d9ff;
     background:rgba(0,217,255,.08);
     color:#00eaff;
-    font-size:22px;
+    font-size:27px;
     cursor:pointer;
+
     box-shadow:0 0 20px rgba(0,217,255,.15);
     transition:.25s;
 }
@@ -335,9 +304,11 @@ body{
 .mic.active{
     background:#00d9ff;
     color:#001014;
+
     box-shadow:
-        0 0 20px #00d9ff,
-        0 0 50px rgba(0,217,255,.45);
+    0 0 20px #00d9ff,
+    0 0 50px rgba(0,217,255,.45);
+
     transform:scale(1.08);
 }
 
@@ -349,8 +320,6 @@ body{
     margin-top:8px;
 }
 
-/* Animations */
-
 @keyframes spin{
     to{transform:rotate(360deg)}
 }
@@ -360,16 +329,26 @@ body{
 }
 
 @keyframes pulse{
-    0%,100%{transform:scale(.95);opacity:.5}
-    50%{transform:scale(1.05);opacity:1}
+    0%,100%{
+        transform:scale(.95);
+        opacity:.5;
+    }
+
+    50%{
+        transform:scale(1.05);
+        opacity:1;
+    }
 }
 
 @keyframes corePulse{
-    0%,100%{transform:scale(.95)}
-    50%{transform:scale(1.05)}
-}
+    0%,100%{
+        transform:scale(.95);
+    }
 
-/* iPad */
+    50%{
+        transform:scale(1.05);
+    }
+}
 
 @media(max-width:700px){
 
@@ -412,10 +391,6 @@ body{
         letter-spacing:7px;
     }
 
-    .title p{
-        font-size:10px;
-    }
-
     .chat{
         max-height:125px;
     }
@@ -433,160 +408,260 @@ body{
 
 <div class="app">
 
-    <!-- TOP BAR -->
+<header class="topbar">
 
-    <header class="topbar">
+    <div class="logo">
 
-        <div class="logo">
-
-            <div class="logo-icon">
-                <span></span>
-            </div>
-
-            <div class="logo-text">
-                JARVIS
-            </div>
-
+        <div class="logo-icon">
+            <span></span>
         </div>
 
-        <div class="status">
-            <span class="status-dot"></span>
-            ONLINE
+        <div class="logo-text">
+            JARVIS
         </div>
 
-    </header>
+    </div>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        <span id="statusText">ONLINE</span>
+    </div>
+
+</header>
 
 
-    <!-- CENTER -->
+<main class="center">
 
-    <main class="center">
+    <div class="core">
 
-        <div class="core">
+        <div class="ring one"></div>
+        <div class="ring two"></div>
+        <div class="ring three"></div>
 
-            <div class="ring one"></div>
-            <div class="ring two"></div>
-            <div class="ring three"></div>
+        <div class="core-center"></div>
 
-            <div class="core-line"></div>
+    </div>
 
-            <div class="core-center"></div>
 
+    <div class="title">
+
+        <h1>J.A.R.V.I.S.</h1>
+
+        <p>VOICE SYSTEM ONLINE</p>
+
+    </div>
+
+
+    <div class="chat" id="chat">
+
+        <div class="message jarvis-message">
+            Good day. Voice systems are ready.
         </div>
 
-
-        <div class="title">
-
-            <h1>J.A.R.V.I.S.</h1>
-
-            <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
-
-        </div>
+    </div>
 
 
-        <!-- CHAT -->
+    <div class="actions">
 
-        <div class="chat" id="chat">
-
-            <div class="message jarvis-message">
-                Good day. JARVIS systems are online.
-            </div>
-
-        </div>
-
-
-        <!-- QUICK ACTIONS -->
-
-        <div class="actions">
-
-            <button class="action"
-                    onclick="quickCommand('System status')">
-                System Status
-            </button>
-
-            <button class="action"
-                    onclick="quickCommand('Search the web')">
-                Web Search
-            </button>
-
-            <button class="action"
-                    onclick="quickCommand('Open my shortcuts')">
-                Shortcuts
-            </button>
-
-        </div>
-
-        <!-- MICROPHONE -->
-
-        <button class="mic" id="micButton" onclick="toggleMic()">
-            🎙️
+        <button class="action"
+        onclick="quickCommand('System status')">
+            System Status
         </button>
 
-    </main>
+        <button class="action"
+        onclick="quickCommand('Hello JARVIS')">
+            Hello
+        </button>
+
+        <button class="action"
+        onclick="quickCommand('What can you do?')">
+            Capabilities
+        </button>
+
+    </div>
 
 
-    <!-- BOTTOM -->
+    <button
+        class="mic"
+        id="micButton"
+        onclick="toggleMic()">
 
-    <footer class="bottom">
+        🎙️
 
-        <div class="command">
+    </button>
 
-            <input
-                id="commandInput"
-                type="text"
-                placeholder="Tell JARVIS what to do..."
-                autocomplete="off"
-                onkeydown="handleEnter(event)"
-            >
+</main>
 
-            <button class="send" onclick="sendCommand()">
-                ↑
-            </button>
 
-        </div>
+<footer class="bottom">
 
-        <div class="hint">
-            VOICE SYSTEM • AI CORE • IPAD CONTROL
-        </div>
+    <div class="command">
 
-    </footer>
+        <input
+            id="commandInput"
+            type="text"
+            placeholder="Tell JARVIS what to do..."
+            autocomplete="off"
+            onkeydown="handleEnter(event)"
+        >
+
+        <button
+            class="send"
+            onclick="sendCommand()">
+
+            ↑
+
+        </button>
+
+    </div>
+
+    <div class="hint">
+        TAP MICROPHONE TO SPEAK
+    </div>
+
+</footer>
 
 </div>
 
 
 <script>
 
-const chat = document.getElementById("chat");
-const input = document.getElementById("commandInput");
-const micButton = document.getElementById("micButton");
+/* =========================
+   JARVIS VOICE SYSTEM
+========================= */
+
+const chat =
+document.getElementById("chat");
+
+const input =
+document.getElementById("commandInput");
+
+const micButton =
+document.getElementById("micButton");
+
+const statusText =
+document.getElementById("statusText");
+
 
 let listening = false;
 
 
-/* Add message */
+/* =========================
+   SPEECH RECOGNITION
+========================= */
 
-function addMessage(text, type){
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
 
-    const message = document.createElement("div");
+let recognition = null;
 
-    message.className =
-        "message " +
-        (type === "user"
-            ? "user-message"
-            : "jarvis-message");
+if(SpeechRecognition){
 
-    message.textContent = text;
+    recognition = new SpeechRecognition();
 
-    chat.appendChild(message);
+    recognition.continuous = false;
 
-    chat.scrollTop = chat.scrollHeight;
+    recognition.interimResults = false;
+
+    recognition.lang = "en-IN";
+
+
+    recognition.onstart = function(){
+
+        listening = true;
+
+        micButton.classList.add("active");
+
+        statusText.textContent = "LISTENING";
+
+    };
+
+
+    recognition.onresult = function(event){
+
+        const text =
+        event.results[0][0].transcript;
+
+        input.value = text;
+
+        addMessage(text,"user");
+
+        respond(text);
+
+    };
+
+
+    recognition.onerror = function(){
+
+        listening = false;
+
+        micButton.classList.remove("active");
+
+        statusText.textContent = "ONLINE";
+
+        addMessage(
+            "I couldn't hear that. Please try again.",
+            "jarvis"
+        );
+
+    };
+
+
+    recognition.onend = function(){
+
+        listening = false;
+
+        micButton.classList.remove("active");
+
+        statusText.textContent = "ONLINE";
+
+    };
+
 }
 
 
-/* Send command */
+/* =========================
+   MICROPHONE
+========================= */
+
+function toggleMic(){
+
+    if(!recognition){
+
+        addMessage(
+            "Voice recognition isn't available in this browser. Try Safari or another supported browser.",
+            "jarvis"
+        );
+
+        return;
+    }
+
+
+    if(listening){
+
+        recognition.stop();
+
+        return;
+
+    }
+
+
+    input.value = "";
+
+    recognition.start();
+
+}
+
+
+/* =========================
+   SEND TEXT COMMAND
+========================= */
 
 function sendCommand(){
 
-    const text = input.value.trim();
+    const text =
+    input.value.trim();
 
     if(!text) return;
 
@@ -594,72 +669,159 @@ function sendCommand(){
 
     input.value = "";
 
-    setTimeout(() => {
+    respond(text);
 
-        let response =
-            "Command received. My AI systems will be connected in the next part.";
-
-        if(text.toLowerCase().includes("status")){
-            response =
-                "All JARVIS interface systems are online.";
-        }
-
-        if(text.toLowerCase().includes("hello")){
-            response =
-                "Hello. How may I assist you?";
-        }
-
-        addMessage(response,"jarvis");
-
-    },500);
 }
 
 
-/* Enter key */
+/* =========================
+   ENTER KEY
+========================= */
 
 function handleEnter(event){
 
     if(event.key === "Enter"){
+
         sendCommand();
+
     }
 
 }
 
 
-/* Quick buttons */
+/* =========================
+   QUICK COMMAND
+========================= */
 
 function quickCommand(command){
 
-    input.value = command;
+    addMessage(command,"user");
 
-    sendCommand();
+    respond(command);
 
 }
 
 
-/* Microphone UI */
+/* =========================
+   JARVIS BRAIN
+========================= */
 
-function toggleMic(){
+function respond(text){
 
-    listening = !listening;
+    const command =
+    text.toLowerCase();
 
-    micButton.classList.toggle("active",listening);
+    let response = "";
 
-    if(listening){
 
-        addMessage(
-            "Listening mode activated. Voice recognition will be connected in Part 2.",
-            "jarvis"
-        );
+    if(command.includes("hello") ||
+       command.includes("hi")){
 
-    }else{
-
-        addMessage(
-            "Listening mode stopped.",
-            "jarvis"
-        );
+        response =
+        "Hello. JARVIS voice systems are fully operational.";
 
     }
+
+    else if(command.includes("status")){
+
+        response =
+        "All interface and voice systems are online.";
+
+    }
+
+    else if(command.includes("what can you do")){
+
+        response =
+        "I can listen to your voice, speak responses, process commands, search the web, and eventually control supported iPad actions.";
+
+    }
+
+    else if(command.includes("who are you")){
+
+        response =
+        "I am JARVIS, your personal intelligent assistant.";
+
+    }
+
+    else{
+
+        response =
+        "I heard you say: " + text +
+        ". My artificial intelligence system will be connected in Part 3.";
+
+    }
+
+
+    setTimeout(function(){
+
+        addMessage(response,"jarvis");
+
+        speak(response);
+
+    },400);
+
+}
+
+
+/* =========================
+   TEXT TO SPEECH
+========================= */
+
+function speak(text){
+
+    if(!("speechSynthesis" in window)){
+
+        return;
+
+    }
+
+
+    window.speechSynthesis.cancel();
+
+
+    const voice =
+    new SpeechSynthesisUtterance(text);
+
+
+    voice.lang = "en-IN";
+
+    voice.rate = 0.92;
+
+    voice.pitch = 0.85;
+
+    voice.volume = 1;
+
+
+    window.speechSynthesis.speak(voice);
+
+}
+
+
+/* =========================
+   CHAT MESSAGE
+========================= */
+
+function addMessage(text,type){
+
+    const message =
+    document.createElement("div");
+
+
+    message.className =
+    "message " +
+    (type === "user"
+        ? "user-message"
+        : "jarvis-message");
+
+
+    message.textContent = text;
+
+
+    chat.appendChild(message);
+
+
+    chat.scrollTop =
+    chat.scrollHeight;
 
 }
 
